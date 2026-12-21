@@ -12,7 +12,7 @@ X = iris.data
 y = iris.target
 
 # Parámetros del modelo
-n_estimators = 100
+n_estimators = 200
 
 # Iniciar una ejecución de MLflow
 with mlflow.start_run():
