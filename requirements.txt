@@ -24,3 +24,5 @@ mlflow-skinny==3.19.0
 skops==0.16.0
 matplotlib==3.11.2
 seaborn==0.13.2
+Flask
+streamlit
