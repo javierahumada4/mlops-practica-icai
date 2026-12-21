@@ -7,6 +7,8 @@ import joblib
 import mlflow
 import mlflow.sklearn
 import matplotlib
+import argparse
+import json
 
 matplotlib.use("Agg")
 
@@ -25,7 +27,10 @@ iris = pd.read_csv("data/iris_dataset.csv")
 X = iris.drop("target", axis=1)
 y = iris["target"]
 
-n_estimators = 200
+parser = argparse.ArgumentParser()
+parser.add_argument("--n_estimators", type=int, default=100)
+args = parser.parse_args()
+n_estimators = args.n_estimators
 
 with mlflow.start_run():
 
@@ -80,3 +85,10 @@ with mlflow.start_run():
 
     print("Matriz de confusión guardada correctamente.")
     print("Experimento registrado con MLflow.")
+
+    metrics = {
+        "accuracy": accuracy
+    }
+
+    with open("mlflow_metrics.json", "w") as f:
+        json.dump(metrics, f)
