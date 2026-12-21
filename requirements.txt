@@ -21,4 +21,5 @@ s3transfer==0.19.4
 # MLflow y serializacion de modelos
 mlflow==3.19.0
 mlflow-skinny==3.19.0
-skops==0.16.0
+skops==0.16.0matplotlib==3.11.2
+seaborn==0.13.2
