@@ -131,9 +131,8 @@ jobs:
 
       - name: Deploy to GKE
         run: |
-          # Despliegue de la API
           kubectl apply -f api-deployment.yaml
           kubectl apply -f api-service.yaml
-          # Despliegue de la Web
           kubectl apply -f web-deployment.yaml
           kubectl apply -f web-service.yaml
+          kubectl apply -f pod-monitoring.yaml
